@@ -1,0 +1,62 @@
+{
+  "target_lufs": -12,
+  "target_dbtp": -1.5,
+  "tracks": [
+    {
+      "name": "OMEN NOMENSEYA TOLL_iENCH.mp3",
+      "source_lufs": "-21.92",
+      "source_true_peak_dbtp": "-1.69",
+      "output_lufs": "-12.57",
+      "output_true_peak_dbtp": "-1.50",
+      "output_lra": "8.00"
+    },
+    {
+      "name": "YOHOL_iENCH.mp3",
+      "source_lufs": "-16.27",
+      "source_true_peak_dbtp": "1.53",
+      "output_lufs": "-12.21",
+      "output_true_peak_dbtp": "-1.50",
+      "output_lra": "3.60"
+    },
+    {
+      "name": "CHAOS IN THE REVERIE_iENCH.mp3",
+      "source_lufs": "-18.12",
+      "source_true_peak_dbtp": "-0.54",
+      "output_lufs": "-14.50",
+      "output_true_peak_dbtp": "-1.50",
+      "output_lra": "10.90"
+    },
+    {
+      "name": "DISHUAL_iENCH.mp3",
+      "source_lufs": "-19.86",
+      "source_true_peak_dbtp": "-6.71",
+      "output_lufs": "-12.07",
+      "output_true_peak_dbtp": "-1.50",
+      "output_lra": "7.90"
+    },
+    {
+      "name": "ALL OF YOU_iENCH.mp3",
+      "source_lufs": "-21.21",
+      "source_true_peak_dbtp": "-4.19",
+      "output_lufs": "-12.28",
+      "output_true_peak_dbtp": "-1.50",
+      "output_lra": "5.90"
+    },
+    {
+      "name": "BLOOD FLOWER_iENCH.mp3",
+      "source_lufs": "-17.67",
+      "source_true_peak_dbtp": "-0.99",
+      "output_lufs": "-12.09",
+      "output_true_peak_dbtp": "-1.50",
+      "output_lra": "4.90"
+    },
+    {
+      "name": "HAÜÜL_iENCH.mp3",
+      "source_lufs": "-18.58",
+      "source_true_peak_dbtp": "-0.50",
+      "output_lufs": "-12.58",
+      "output_true_peak_dbtp": "-1.50",
+      "output_lra": "9.20"
+    }
+  ]
+}
