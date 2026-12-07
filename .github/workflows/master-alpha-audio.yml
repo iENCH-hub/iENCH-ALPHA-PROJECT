@@ -25,5 +25,6 @@ jobs:
           git add AUDIO/
           if ! git diff --cached --quiet; then
             git commit -m "Add normalized copies of seven iENCH Alpha tracks"
+            git pull --rebase origin main
             git push
           fi
