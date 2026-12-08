@@ -17,8 +17,8 @@ TRACKS = [
     "BLOOD FLOWER_iENCH.mp3",
     "HAÜÜL_iENCH.mp3",
 ]
-TARGET_I = -12
-TARGET_TP = -1.5
+TARGET_I = -15
+TARGET_TP = -2.0
 TARGET_LRA = 14
 OUT = Path("AUDIO")
 OUT.mkdir(exist_ok=True)
@@ -42,15 +42,8 @@ for name in TRACKS:
     urllib.request.urlretrieve(url, source_file)
     first_filter = f"loudnorm=I={TARGET_I}:TP={TARGET_TP}:LRA={TARGET_LRA}:print_format=json"
     before = loudnorm_json(source_file, first_filter)
-    filter2 = (
-        f"loudnorm=I={TARGET_I}:TP={TARGET_TP}:LRA={TARGET_LRA}"
-        f":measured_I={before['input_i']}"
-        f":measured_LRA={before['input_lra']}"
-        f":measured_TP={before['input_tp']}"
-        f":measured_thresh={before['input_thresh']}"
-        f":offset={before['target_offset']}"
-        ":linear=true:print_format=json"
-    )
+    gain = min(TARGET_I - float(before["input_i"]), TARGET_TP - float(before["input_tp"]))
+    filter2 = f"volume={gain:.4f}dB"
     dest = OUT / name
     p = subprocess.run(
         ["ffmpeg", "-hide_banner", "-nostats", "-y", "-i", str(source_file),
@@ -58,10 +51,11 @@ for name in TRACKS:
          "-b:a", "256k", "-id3v2_version", "3", str(dest)],
         text=True, capture_output=True, check=True,
     )
-    matches = re.findall(r"\{\s*\"input_i\".*?\}", p.stderr, re.S)
-    processing = json.loads(matches[-1]) if matches else {}
+    measured = loudnorm_json(dest, first_filter)
+    processing = {"output_i": measured["input_i"], "output_tp": measured["input_tp"], "output_lra": measured["input_lra"]}
     report.append({
         "name": name,
+        "fixed_gain_db": gain,
         "source_lufs": before["input_i"],
         "source_true_peak_dbtp": before["input_tp"],
         "output_lufs": processing.get("output_i"),
