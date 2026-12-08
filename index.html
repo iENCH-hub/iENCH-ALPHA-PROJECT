@@ -82,6 +82,17 @@ h1{font-size:23px;margin:4px 0 0}h2{font-size:11px}
 .alpha-vocal-fr{color:#b4a08a;font-size:12px;letter-spacing:.025em}
 @keyframes alphaVocalPulse{0%,100%{opacity:1}50%{opacity:.68}}
 @media(prefers-reduced-motion:reduce){.alpha-vocal-en{animation:none}}
+</style><style id="alpha-copper-orbits">
+body{overflow-x:hidden}
+@supports(overflow:clip){body{overflow-x:clip}}
+.alpha-orbits{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:visible}
+.alpha-orbit{position:absolute;left:50%;top:50%;width:var(--diameter);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);animation:alphaOrbitSpin var(--speed) linear infinite;opacity:var(--opacity);border:1px solid var(--tone);border-top-color:transparent;border-right-color:transparent}
+.alpha-orbit:before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px dashed var(--tone);mask:conic-gradient(#000 0 42deg,transparent 42deg 115deg,#000 115deg 190deg,transparent 190deg 270deg,#000 270deg 320deg,transparent 320deg)}
+.alpha-orbit:after{content:"";position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(transparent 0 12deg,var(--tone) 12deg 35deg,transparent 35deg 160deg,var(--tone) 160deg 168deg,transparent 168deg 280deg,var(--tone) 280deg 305deg,transparent 305deg);mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));filter:drop-shadow(0 0 4px var(--tone))}
+.alpha-orbit:nth-child(even){animation-direction:reverse}
+@keyframes alphaOrbitSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media(max-width:600px){.alpha-orbits{opacity:.65}}
+@media(prefers-reduced-motion:reduce){.alpha-orbit{animation:none}}
 </style></head>
 <body><div id="alphaBoot"><div class="crt"><div>ENANTEYA BIOS // 26.04.1986 &nbsp; / &nbsp; NODE 004</div><pre id="bootData"></pre><span class="crt-cursor"></span><img class="crt-logo" src="IMAGES/logo-iench.webp" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/iENCH-hub/iENCH-SIGNAL-RESTORED/main/ienchlogo.png'" alt="iENCH"></div><button class="bootskip" type="button">ESC / PASSER</button></div><script>(()=>{const el=document.getElementById('alphaBoot'),crt=el.querySelector('.crt'),data=document.getElementById('bootData');const lines=['MEMORY TEST ........ 064K','PARITY ERROR AT 0xC0FF','RADIATION DAMAGE DETECTED','SECTOR 004 : UNREADABLE','> MOUNT /ALPHA','ERR 0x7F : ▒▓░ / SIGNAL LOST','> RECOVER --FORCE','FRAGMENTS FOUND ........ 007','AUDIO INDEX ........ RESTORED','VISUAL INDEX ....... PARTIAL','> ALPHA SIGNAL / ACCESS GRANTED'];let i=0,log=[],timer;const close=()=>{clearInterval(timer);clearTimeout(end);document.removeEventListener('keydown',key);el.remove()};const key=e=>{if(e.key==='Escape')close()};el.querySelector('button').onclick=close;document.addEventListener('keydown',key);timer=setInterval(()=>{if(i>=lines.length){crt.classList.add('ready');crt.classList.remove('damaged');clearInterval(timer);return}log.push(lines[i]);crt.classList.toggle('damaged',[1,3,5,6].includes(i));data.textContent=log.join('\n')+([3,5].includes(i)?'\n  ░▒ 0xFF ▓░  /  CRC FAIL':'');i++},170);const end=setTimeout(close,2500)})();</script>
 <main>
@@ -92,7 +103,7 @@ h1{font-size:23px;margin:4px 0 0}h2{font-size:11px}
   </div>
   <div class="layout">
     <div class="wheel" aria-label="Sélection circulaire de sept titres">
-      <div class="arc"></div><div class="rings" aria-hidden="true"><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i></div><svg class="network" viewBox="0 0 100 100" aria-hidden="true"></svg>
+      <div class="alpha-orbits" aria-hidden="true"><i class="alpha-orbit" style="--diameter:96%;--speed:48s;--tone:#d65a26;--opacity:.65"></i><i class="alpha-orbit" style="--diameter:115%;--speed:77s;--tone:#b94325;--opacity:.5"></i><i class="alpha-orbit" style="--diameter:139%;--speed:110s;--tone:#ce783e;--opacity:.45"></i><i class="alpha-orbit" style="--diameter:170%;--speed:145s;--tone:#a83321;--opacity:.34"></i><i class="alpha-orbit" style="--diameter:205%;--speed:190s;--tone:#b66b43;--opacity:.24"></i></div><div class="arc"></div><div class="rings" aria-hidden="true"><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i></div><svg class="network" viewBox="0 0 100 100" aria-hidden="true"></svg>
       <div id="tracks"></div>
       <div class="center">
         <img src="https://raw.githubusercontent.com/iENCH-hub/iENCH-SIGNAL-RESTORED/main/ienchlogo.png" alt="Logo iENCH" onerror="this.style.display='none'">
