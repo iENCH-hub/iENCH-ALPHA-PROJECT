@@ -140,6 +140,7 @@ const tracks=[
 ];
 // Deux emplacements attendent les fichiers vidéo définitifs.
 const videoItems=[
+ {name:'ALPHA TEASER',file:'VIDEOS/alpha-teaser.mp4',local:true},
  {name:'TRANSMISSION 001',file:'videos/transmission-001.mp4'},
  {name:'TRANSMISSION 002',file:null},
  {name:'TRANSMISSION 003',file:null}
@@ -157,7 +158,7 @@ audio.addEventListener('error',()=>{now.textContent='FICHIER INDISPONIBLE — '+
 document.querySelector('#previous').addEventListener('click',()=>select(selected-1,true));document.querySelector('#next').addEventListener('click',()=>select(selected+1,true));
 const fmt=v=>{if(!Number.isFinite(v))return '00:00';const m=Math.floor(v/60),s=Math.floor(v%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
 audio.addEventListener('timeupdate',()=>{if(!seeking&&audio.duration)seek.value=Math.round(audio.currentTime/audio.duration*1000);clock.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration)});seek.addEventListener('pointerdown',()=>{seeking=true});seek.addEventListener('input',()=>{if(audio.duration)clock.textContent=fmt(seek.value/1000*audio.duration)+' / '+fmt(audio.duration)});seek.addEventListener('change',()=>{if(audio.duration)audio.currentTime=seek.value/1000*audio.duration;seeking=false});
-const videos=document.querySelector('#videos');videoItems.forEach((item,i)=>{const card=document.createElement('article');card.className='video-card';if(item.file){const v=document.createElement('video');v.controls=true;v.preload='none';v.playsInline=true;v.src=urlFor(item.file);v.setAttribute('aria-label',item.name);v.addEventListener('play',()=>{audio.pause();document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()})});card.append(v)}else{const p=document.createElement('div');p.className='placeholder';p.textContent='SIGNAL NON CHARGÉ';card.append(p)}const d=document.createElement('div');d.className='info';d.textContent=item.name;const note=document.createElement('small');note.textContent=item.file?'LECTURE VIDÉO':'VIDÉO À AJOUTER';d.append(note);card.append(d);videos.append(card)});
+const videos=document.querySelector('#videos');videoItems.forEach((item,i)=>{const card=document.createElement('article');card.className='video-card';if(item.file){const v=document.createElement('video');v.controls=true;v.preload='none';v.playsInline=true;v.src=item.local?item.file:urlFor(item.file);v.setAttribute('aria-label',item.name);v.addEventListener('play',()=>{audio.pause();document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()})});card.append(v)}else{const p=document.createElement('div');p.className='placeholder';p.textContent='SIGNAL NON CHARGÉ';card.append(p)}const d=document.createElement('div');d.className='info';d.textContent=item.name;const note=document.createElement('small');note.textContent=item.file?'LECTURE VIDÉO':'VIDÉO À AJOUTER';d.append(note);card.append(d);videos.append(card)});
 select(0,false);
 </script>
 </body>
