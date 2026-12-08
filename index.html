@@ -76,11 +76,21 @@ h1{font-size:23px;margin:4px 0 0}h2{font-size:11px}
 #videos .video-card .info{color:#ffd28b;letter-spacing:.08em}#videos .video-card .info small{color:#e49a43}
 #videos .video-card:hover{border-color:#ff8f2a;box-shadow:0 0 22px #ff8d2644}
 @keyframes videoOrbit{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#videos .video-card:before,#videos .video-card:after{animation:none}}
+</style><style id="alpha-vocal-style">
+.alpha-vocal-status{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:12px auto 18px;padding:0 12px;font-family:'Courier New',monospace}
+.alpha-vocal-en{color:#d5aa78;font-size:clamp(10px,1.5vw,13px);letter-spacing:.14em;animation:alphaVocalPulse 4s ease-in-out infinite}
+.alpha-vocal-fr{color:#b4a08a;font-size:12px;letter-spacing:.025em}
+@keyframes alphaVocalPulse{0%,100%{opacity:1}50%{opacity:.68}}
+@media(prefers-reduced-motion:reduce){.alpha-vocal-en{animation:none}}
 </style></head>
 <body><div id="alphaBoot"><div class="crt"><div>ENANTEYA BIOS // 26.04.1986 &nbsp; / &nbsp; NODE 004</div><pre id="bootData"></pre><span class="crt-cursor"></span><img class="crt-logo" src="IMAGES/logo-iench.webp" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/iENCH-hub/iENCH-SIGNAL-RESTORED/main/ienchlogo.png'" alt="iENCH"></div><button class="bootskip" type="button">ESC / PASSER</button></div><script>(()=>{const el=document.getElementById('alphaBoot'),crt=el.querySelector('.crt'),data=document.getElementById('bootData');const lines=['MEMORY TEST ........ 064K','PARITY ERROR AT 0xC0FF','RADIATION DAMAGE DETECTED','SECTOR 004 : UNREADABLE','> MOUNT /ALPHA','ERR 0x7F : ▒▓░ / SIGNAL LOST','> RECOVER --FORCE','FRAGMENTS FOUND ........ 007','AUDIO INDEX ........ RESTORED','VISUAL INDEX ....... PARTIAL','> ALPHA SIGNAL / ACCESS GRANTED'];let i=0,log=[],timer;const close=()=>{clearInterval(timer);clearTimeout(end);document.removeEventListener('keydown',key);el.remove()};const key=e=>{if(e.key==='Escape')close()};el.querySelector('button').onclick=close;document.addEventListener('keydown',key);timer=setInterval(()=>{if(i>=lines.length){crt.classList.add('ready');crt.classList.remove('damaged');clearInterval(timer);return}log.push(lines[i]);crt.classList.toggle('damaged',[1,3,5,6].includes(i));data.textContent=log.join('\n')+([3,5].includes(i)?'\n  ░▒ 0xFF ▓░  /  CRC FAIL':'');i++},170);const end=setTimeout(close,2500)})();</script>
 <main>
   <div class="top"><span class="eyebrow">iENCH // ALPHA SIGNAL</span><span class="eyebrow">PRO ACCESS • 2027</span></div>
   <img class="brand-official" src="IMAGES/logo-iench.webp" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/iENCH-hub/iENCH-SIGNAL-RESTORED/main/ienchlogo.png'" alt="Emblème et lettrage iENCH"><h1>TRANSMISSIONS</h1><h2 class="intro"><strong>BURUK NOMENSEYA VÜL TAÏN ÖÖRAH</strong></h2>
+  <div id="alpha-vocal-status" class="alpha-vocal-status">
+    <span class="alpha-vocal-en" lang="en">LEAD VOCALS NOT YET TRANSMITTED</span>
+    <span class="alpha-vocal-fr" lang="fr">Versions de travail · Sans voix principale</span>
+  </div>
   <div class="layout">
     <div class="wheel" aria-label="Sélection circulaire de sept titres">
       <div class="arc"></div><div class="rings" aria-hidden="true"><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i></div><svg class="network" viewBox="0 0 100 100" aria-hidden="true"></svg>
