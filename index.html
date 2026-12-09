@@ -130,13 +130,37 @@ body{overflow-x:hidden}
 const BASE='https://raw.githubusercontent.com/iENCH-hub/iENCH-SIGNAL-RESTORED/main/';
 const AUDIO_BASE='https://raw.githubusercontent.com/iENCH-hub/iENCH-ALPHA-PROJECT/main/AUDIO/';
 const tracks=[
- {name:'OMEN NOMENSEYA TOLL',file:'OMEN NOMENSEYA TOLL_iENCH.mp3'},
- {name:'YOHOL',file:'YOHOL_iENCH.mp3'},
- {name:'CHAOS IN THE REVERIE',file:'CHAOS IN THE REVERIE_iENCH.mp3'},
- {name:'DISHUAL',file:'DISHUAL_iENCH.mp3'},
- {name:'ALL OF YOU',file:'ALL OF YOU_iENCH.mp3'},
- {name:'BLOOD FLOWER',file:'BLOOD FLOWER_iENCH.mp3'},
- {name:'HAÜÜL',file:'HAÜÜL_iENCH.mp3'}
+  {
+    "name": "OMEN NOMENSEYA TOLL",
+    "file": "OMEN NOMENSEYA TOLL_iENCH.mp3"
+  },
+  {
+    "name": "CHAOS IN THE REVERIE",
+    "file": "CHAOS IN THE REVERIE_iENCH.mp3"
+  },
+  {
+    "name": "DESERT JOYFULL SPLEEN",
+    "file": "DESERT JOYFULL SPLEEN_iENCH.mp3",
+    "restored": true
+  },
+  {
+    "name": "DISHUAL",
+    "file": "DISHUAL_iENCH.mp3"
+  },
+  {
+    "name": "REVERIE IN THE CHAOS",
+    "file": "REVERIE IN THE CHAOS_iENCH.mp3",
+    "restored": true
+  },
+  {
+    "name": "YRINMEYA",
+    "file": "YRINMEYA_iENCH.mp3",
+    "restored": true
+  },
+  {
+    "name": "YOHOL",
+    "file": "YOHOL_iENCH.mp3"
+  }
 ];
 // Deux emplacements attendent les fichiers vidéo définitifs.
 const videoItems=[
@@ -149,7 +173,7 @@ const audio=document.querySelector('#audio'),trackWrap=document.querySelector('#
 let selected=0;let seeking=false;
 const urlFor=name=>BASE+name.split('/').map(encodeURIComponent).join('/');
 function buttons(){trackWrap.innerHTML='';tracks.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='song'+(i===selected?' active':'');b.setAttribute('aria-label','Lire '+t.name);b.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span>';const glyph=document.createElement('img');glyph.className='glyph';glyph.alt='';glyph.src=urlFor('glyphe'+(i+1)+'.png');b.append(glyph);const label=document.createElement('span');label.textContent=t.name;b.append(label);b.addEventListener('click',()=>select(i,true));trackWrap.append(b);});const pts=[[50,9],[84,22],[93,61],[69,89],[31,89],[7,61],[16,22]];document.querySelector('.network').innerHTML=pts.map(([x,y],i)=>{const dx=x-50,dy=y-50,d=Math.hypot(dx,dy),a=19/d,b=.78;return `<line class="${i===selected?'active-line':''}" x1="${50+dx*a}" y1="${50+dy*a}" x2="${50+dx*b}" y2="${50+dy*b}"/><circle class="${i===selected?'active-node':''}" cx="${50+dx*b}" cy="${50+dy*b}" r=".65"/>`}).join('');}
-function select(i,auto=false){selected=(i+tracks.length)%tracks.length;audio.pause();audio.src=AUDIO_BASE+encodeURIComponent(tracks[selected].file);audio.load();now.textContent=tracks[selected].name;seek.value=0;play.textContent='▶';buttons();if(auto)start();}
+function select(i,auto=false){selected=(i+tracks.length)%tracks.length;audio.pause();audio.src=(tracks[selected].restored?urlFor('audio/'+tracks[selected].file):AUDIO_BASE+encodeURIComponent(tracks[selected].file));audio.load();now.textContent=tracks[selected].name;seek.value=0;play.textContent='▶';buttons();if(auto)start();}
 async function start(){document.querySelectorAll('video').forEach(v=>v.pause());try{await audio.play();play.textContent='Ⅱ'}catch(err){play.textContent='▶';console.warn('Lecture audio non autorisée :',err)}}
 play.addEventListener('click',()=>{if(audio.paused)start();else audio.pause()});
 audio.addEventListener('error',()=>{if(audio.src.startsWith(AUDIO_BASE)){const original=urlFor(tracks[selected].file);audio.src=original;audio.load();audio.play().catch(()=>{});}});
