@@ -101,7 +101,7 @@ body{overflow-x:hidden}
   <div id="alpha-vocal-status" class="alpha-vocal-status">
     <span class="alpha-vocal-en" lang="en">ALPHA VOCALS NOT TRANSMITTED</span>
   </div>
-  <div class="layout">
+  <div class="dossier-feature"><a class="alpha-dossier" href="IENCH_RESIDENCES_ALPHA%20PROJECT.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le dossier artistique PDF, presse et résidences, dans un nouvel onglet"><span class="dossier-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9h10l3 4h13v15H3z M3 9V5h12l4 4h10v4 M9 18h14 M9 22h10"/></svg></span><span class="dossier-label"><small>ARCHIVE 01 / 2027</small><strong>REVEAL</strong><span>DOSSIER ARTISTIQUE</span><small>Presse &amp; Résidences · PDF ↗</small></span></a></div><div class="layout">
     <div class="wheel" aria-label="Sélection circulaire de sept titres">
       <div class="alpha-orbits" aria-hidden="true"><i class="alpha-orbit" style="--diameter:96%;--speed:48s;--tone:#d65a26;--opacity:.65"></i><i class="alpha-orbit" style="--diameter:115%;--speed:77s;--tone:#b94325;--opacity:.5"></i><i class="alpha-orbit" style="--diameter:139%;--speed:110s;--tone:#ce783e;--opacity:.45"></i><i class="alpha-orbit" style="--diameter:170%;--speed:145s;--tone:#a83321;--opacity:.34"></i><i class="alpha-orbit" style="--diameter:205%;--speed:190s;--tone:#b66b43;--opacity:.24"></i></div><div class="arc"></div><div class="rings" aria-hidden="true"><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i></div><svg class="network" viewBox="0 0 100 100" aria-hidden="true"></svg>
       <div id="tracks"></div>
@@ -114,7 +114,7 @@ body{overflow-x:hidden}
         <span class="clock" id="clock">00:00 / 00:00</span>
       </div>
     </div>
-    <aside class="side"><a class="alpha-dossier" href="IENCH_RESIDENCES_ALPHA%20PROJECT.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le dossier artistique PDF, presse et résidences, dans un nouvel onglet"><span class="dossier-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9h10l3 4h13v15H3z M3 9V5h12l4 4h10v4 M9 18h14 M9 22h10"/></svg></span><span class="dossier-label"><small>ARCHIVE 01 / 2027</small><strong>REVEAL</strong><span>DOSSIER ARTISTIQUE</span><small>Presse &amp; Résidences · PDF ↗</small></span></a><div><b>CONTACT // iENCH</b><br>ENANTEYA PROD<br><a href="mailto:contact.iench@gmail.com">contact.iench@gmail.com</a></div></aside>
+    <aside class="side"><div><b>CONTACT // iENCH</b><br>ENANTEYA PROD<br><a href="mailto:contact.iench@gmail.com">contact.iench@gmail.com</a></div></aside>
   <section class="section" aria-labelledby="video-title"><h3 id="video-title" class="section-title">VIDEO TRANSMISSIONS</h3>
     <div id="videos" class="videos"></div>
   </section>
@@ -277,6 +277,14 @@ main .side .alpha-dossier{width: min(100%, 220px);max-width:220px;aspect-ratio:1
 .alpha-dossier .dossier-label strong{font-size:26px;letter-spacing:.18em}
 .alpha-dossier .dossier-label small{font-size:13px;letter-spacing:.04em}
 @media(max-width:850px){main .side .alpha-dossier{width:min(75vw,240px);max-width:240px;grid-column:1/-1}.alpha-dossier .dossier-label strong{font-size:30px}.alpha-dossier .dossier-label small{font-size:15px}}
+</style>
+<style id="alpha-visible-dossier-v2">
+main .dossier-feature{display:flex;justify-content:center;position:relative;z-index:25;margin:24px auto 30px}
+main .dossier-feature a.alpha-dossier{display:flex;flex-direction:column;align-items:center;justify-content:center;width:240px;height:240px;min-width:240px;max-width:none;aspect-ratio:1;border-radius:50%;border:2px solid #ffd0a0;outline:1px dashed #e7ad76;outline-offset:7px;margin:0;padding:16px;gap:12px;box-shadow:0 0 35px #f2914477}
+.dossier-feature .dossier-label{align-items:center;text-align:center;font-size:17px;letter-spacing:0;line-height:1.3}.dossier-feature .dossier-label strong{font-size:32px;letter-spacing:.13em}.dossier-feature .dossier-label small{font-size:14px}.dossier-feature .dossier-icon{width:44px;height:44px}
+body{font-size:20px}main .eyebrow,main .intro,main .alpha-vocal-en,main .alpha-vocal-fr,main .foot{font-size:17px;letter-spacing:.05em}main h1{font-size:34px}main h2,main .section-title{font-size:22px}main .side{font-size:19px;overflow-wrap:anywhere}main .song{font-size:16px}main .center .now,main .clock{font-size:16px}#videos .video-card .info{font-size:19px}#videos .video-card .info small{font-size:16px}#ambient-toggle{font-size:16px}
+@media(min-width:1000px){main .layout{grid-template-columns:minmax(0,1.6fr) minmax(210px,.8fr) minmax(280px,1fr)}main .wheel{width:min(100%,650px);min-width:0}main .song{font-size:15px}}
+@media(max-width:850px){main .eyebrow{font-size:15px}main .song{font-size:19px;min-height:100px}main .center .now{font-size:19px}main .clock{font-size:17px}main .side{grid-row:3!important}main .wheel{grid-row:1!important}main .section{grid-row:2!important}#videos .video-card .info{font-size:21px}#videos .video-card .info small{font-size:17px}main .dossier-feature{margin:22px auto 32px}}
 </style>
 </body>
 </html>
