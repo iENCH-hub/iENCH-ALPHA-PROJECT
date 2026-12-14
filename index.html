@@ -114,7 +114,7 @@ body{overflow-x:hidden}
         <span class="clock" id="clock">00:00 / 00:00</span>
       </div>
     </div>
-    <aside class="side"><div><b>CONTACT // iENCH</b><br>ENANTEYA PROD<br><a href="mailto:contact.iench@gmail.com">contact.iench@gmail.com</a></div></aside>
+    <aside class="side"><a class="alpha-dossier" href="IENCH_RESIDENCES_ALPHA%20PROJECT.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le dossier artistique PDF, presse et résidences, dans un nouvel onglet"><span class="dossier-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9h10l3 4h13v15H3z M3 9V5h12l4 4h10v4 M9 18h14 M9 22h10"/></svg></span><span class="dossier-label"><small>ARCHIVE 01 / 2027</small><strong>REVEAL</strong><span>DOSSIER ARTISTIQUE</span><small>Presse &amp; Résidences · PDF ↗</small></span></a><div><b>CONTACT // iENCH</b><br>ENANTEYA PROD<br><a href="mailto:contact.iench@gmail.com">contact.iench@gmail.com</a></div></aside>
   <section class="section" aria-labelledby="video-title"><h3 id="video-title" class="section-title">VIDEO TRANSMISSIONS</h3>
     <div id="videos" class="videos"></div>
   </section>
@@ -244,6 +244,17 @@ main .controls button.primary{border-color:#e7a36b;background:#28130d;box-shadow
 #videos .video-card:hover{border-color:#ffe0a2;box-shadow:0 0 24px #f2914455}
 #video-orbit{background:radial-gradient(ellipse at 50% 40%,#613019 0%,#28130d 29%,#080605 70%)}
 #video-orbit .orbit-shell{border-color:#e49a59;box-shadow:0 0 25px #ff9a4c55,0 0 85px #df672e44}
+</style>
+<style id="alpha-dossier-style">
+.alpha-dossier{display:flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;margin:0 auto 18px;padding:12px 10px;width:100%;max-width:260px;position:relative;text-decoration:none!important;color:#ffdbad!important;border:1px solid #e7a36b;background:radial-gradient(ellipse at 30% 20%,#613019,#28130d 60%,#100906);box-shadow:0 0 20px #f2914444,inset 0 0 20px #e37c3022;transition:box-shadow .3s,transform .3s;animation:dossierPulse 5s ease-in-out infinite}
+.alpha-dossier:hover,.alpha-dossier:focus-visible{box-shadow:0 0 28px #f2914488;transform:translateY(-2px);outline:1px solid #ffe0a2;animation:none}
+.dossier-icon{flex:0 0 44px;height:44px;display:grid;place-items:center;border:1px solid #b77a50;border-radius:50%;color:#ffd0a0;box-shadow:0 0 12px #ff9a4c44}
+.dossier-label{display:flex;flex-direction:column;gap:4px;text-align:left;letter-spacing:.08em;font-size:10px;line-height:1.35}
+.dossier-label strong{font-size:19px;letter-spacing:.24em;color:#ffe0a2;font-weight:500}
+.dossier-label small{font-size:9px;color:#e4b58e;letter-spacing:.05em}
+@keyframes dossierPulse{0%,100%{box-shadow:0 0 14px #f2914433}50%{box-shadow:0 0 26px #f2914466}}
+@media(max-width:850px){.side .alpha-dossier{max-width:340px}.layout .side{grid-row:1}.layout .wheel{grid-row:2}.layout .section{grid-row:3}}
+@media(prefers-reduced-motion:reduce){.alpha-dossier{animation:none;transition:none}}
 </style>
 </body>
 </html>
